@@ -1,0 +1,428 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
+  --color-ice-black: #071525;
+  --color-ice-night: #0b1f38;
+  --color-ice-navy: #123b5a;
+  --color-ice-blue: #72c9e8;
+  --color-ice-cyan: #a7e8f5;
+  --color-snow-white: #f4fcff;
+  --color-snow-tint: #ddf5ff;
+  --color-ice-pastel: #c5eaf5;
+  --color-ice-glow: #55ddf5;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #071525;
+    color: #f4fcff;
+    font-family: var(--font-sans);
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Compositor-only keyframes for smooth 60fps winter motion */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes twinkleSoft {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.14);
+  }
+}
+
+@keyframes twinkleDelay {
+  0%, 100% {
+    opacity: 0.9;
+    transform: scale(1.06);
+  }
+  50% {
+    opacity: 0.28;
+    transform: scale(0.82);
+  }
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 0.96;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes iceHitLight {
+  0% { transform: scale(1) rotate(0deg); }
+  20% { transform: scale(0.965) rotate(-1.8deg) translateX(-4px); }
+  45% { transform: scale(1.018) rotate(1.6deg) translateX(5px); }
+  75% { transform: scale(0.992) rotate(-0.8deg) translateX(-2px); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+@keyframes iceHitHeavy {
+  0% { transform: scale(1) rotate(0deg); }
+  15% { transform: scale(0.945) rotate(-3.4deg) translate(-8px, 3px); }
+  35% { transform: scale(1.032) rotate(3.1deg) translate(8px, -3px); }
+  58% { transform: scale(0.97) rotate(-2.2deg) translate(-5px, 2px); }
+  80% { transform: scale(1.012) rotate(1.2deg) translate(3px, -1px); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+@keyframes iceTremble {
+  0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+  20% { transform: translate(-2.5px, 1px) rotate(-0.6deg); }
+  40% { transform: translate(2.5px, -1px) rotate(0.6deg); }
+  60% { transform: translate(-2px, -1.5px) rotate(-0.5deg); }
+  80% { transform: translate(2px, 1.5px) rotate(0.5deg); }
+}
+
+@keyframes iceImpactRipple {
+  0% {
+    opacity: 0.92;
+    transform: translate(-50%, -50%) scale(0.18);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(2.6);
+  }
+}
+
+@keyframes sheenSweep {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.45;
+  }
+  70% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translateX(240%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+@keyframes giftWiggle {
+  0%, 82%, 100% {
+    transform: rotate(0deg) translateY(0px);
+  }
+  85% {
+    transform: rotate(-2.5deg) translateY(-4px);
+  }
+  89% {
+    transform: rotate(2.5deg) translateY(-6px);
+  }
+  93% {
+    transform: rotate(-1.5deg) translateY(-2px);
+  }
+  96% {
+    transform: rotate(1deg) translateY(0px);
+  }
+}
+
+@keyframes lineReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(16px);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes heartRise {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(0.5) rotate(-8deg);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-76px) scale(1.25) rotate(12deg);
+  }
+}
+
+@keyframes steamFloat {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scaleX(0.9);
+  }
+  40% {
+    opacity: 0.72;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-24px) scaleX(1.15);
+  }
+}
+
+@keyframes doodleBlink {
+  0%, 46%, 50%, 96%, 100% {
+    transform: scaleY(1);
+  }
+  48%, 98% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes doodleWave {
+  0%, 100% {
+    transform: rotate(-10deg);
+  }
+  50% {
+    transform: rotate(22deg);
+  }
+}
+
+@keyframes doodleBounce {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  25% {
+    transform: translateY(-6px) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  75% {
+    transform: translateY(-4px) rotate(2deg);
+  }
+}
+
+@keyframes eqBar {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes rayRotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes lidLiftOff {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(1);
+    opacity: 1;
+  }
+  35% {
+    transform: translateY(-42px) rotate(-8deg) scale(1.04);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-190px) rotate(-24deg) scale(0.86);
+    opacity: 0;
+  }
+}
+
+@keyframes letterRise {
+  0% {
+    opacity: 0;
+    transform: translateY(90px) scale(0.84) rotate(-2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px) scale(1) rotate(0deg);
+  }
+}
+
+@keyframes treeBurstIn {
+  0% {
+    opacity: 0;
+    transform: translateY(64px) scale(0.32);
+    filter: brightness(2.2) blur(4px);
+  }
+  58% {
+    opacity: 1;
+    transform: translateY(-8px) scale(1.04);
+    filter: brightness(1.35) blur(0px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px) scale(1);
+    filter: brightness(1) blur(0px);
+  }
+}
+
+@keyframes photoPopIn {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.25) rotate(0deg);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.09) rotate(var(--orn-rot, 0deg));
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) rotate(var(--orn-rot, 0deg));
+  }
+}
+
+@keyframes ornamentSway {
+  0%, 100% {
+    transform: rotate(-2.5deg);
+  }
+  50% {
+    transform: rotate(2.5deg);
+  }
+}
+
+.animate-tree-burst {
+  animation: treeBurstIn 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-photo-pop {
+  opacity: 0;
+  animation: photoPopIn 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.animate-ornament-sway {
+  transform-origin: top center;
+  animation: ornamentSway 4.2s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: floatSlow 4.8s ease-in-out infinite;
+}
+
+.animate-twinkle {
+  animation: twinkleSoft 3.2s ease-in-out infinite;
+}
+
+.animate-twinkle-delay {
+  animation: twinkleDelay 3.8s ease-in-out infinite;
+}
+
+.animate-glow-pulse {
+  animation: glowPulse 4.2s ease-in-out infinite;
+}
+
+.animate-ice-hit-light {
+  animation: iceHitLight 0.34s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.animate-ice-hit-heavy {
+  animation: iceHitHeavy 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+.animate-ice-tremble {
+  animation: iceTremble 0.24s linear infinite;
+}
+
+.animate-ice-ripple {
+  animation: iceImpactRipple 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-sheen-sweep {
+  animation: sheenSweep 6.2s ease-in-out infinite;
+}
+
+.animate-gift-wiggle {
+  animation: giftWiggle 3.8s ease-in-out infinite;
+}
+
+.animate-line-reveal {
+  animation: lineReveal 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-heart-rise {
+  animation: heartRise 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-steam {
+  animation: steamFloat 2.8s ease-in-out infinite;
+}
+
+.animate-doodle-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: doodleBlink 5.2s ease-in-out infinite;
+}
+
+.animate-doodle-wave {
+  transform-box: fill-box;
+  transform-origin: 18% 82%;
+  animation: doodleWave 1.4s ease-in-out infinite;
+}
+
+.animate-doodle-bounce {
+  animation: doodleBounce 2.6s ease-in-out infinite;
+}
+
+.animate-eq-1 {
+  transform-origin: bottom;
+  animation: eqBar 0.7s ease-in-out infinite;
+}
+
+.animate-eq-2 {
+  transform-origin: bottom;
+  animation: eqBar 0.52s ease-in-out infinite 0.15s;
+}
+
+.animate-eq-3 {
+  transform-origin: bottom;
+  animation: eqBar 0.64s ease-in-out infinite 0.28s;
+}
+
+.animate-ray-rotate {
+  animation: rayRotate 32s linear infinite;
+}
+
+.animate-lid-off {
+  animation: lidLiftOff 1.15s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-letter-rise {
+  animation: letterRise 1.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
