@@ -1,15 +1,16 @@
 import { useCallback, useState } from 'react';
 import { BurstEvent, SnowCanvas } from './components/SnowCanvas';
+import { SceneLock } from './components/SceneLock';
 import { SceneIceBreak } from './components/SceneIceBreak';
 import { SceneGreeting } from './components/SceneGreeting';
 import { SceneWishes } from './components/SceneWishes';
 import { SceneGift } from './components/SceneGift';
 import { SceneFinale } from './components/SceneFinale';
 
-type SceneId = 'ice' | 'greeting' | 'wishes' | 'gift' | 'finale';
+type SceneId = 'lock' | 'ice' | 'greeting' | 'wishes' | 'gift' | 'finale';
 
 export default function App() {
-  const [scene, setScene] = useState<SceneId>('ice');
+  const [scene, setScene] = useState<SceneId>('lock');
   const [transitioning, setTransitioning] = useState(false);
   const [snowIntensity, setSnowIntensity] = useState<'soft' | 'normal' | 'rush'>('normal');
   const [heartConstellation, setHeartConstellation] = useState(false);
@@ -33,6 +34,7 @@ export default function App() {
     }, 380);
   }, []);
 
+  const handleUnlock = useCallback(() => goToScene('ice'), [goToScene]);
   const handleIceDone = useCallback(() => goToScene('greeting'), [goToScene]);
   const handleGreetingDone = useCallback(() => goToScene('wishes'), [goToScene]);
   const handleWishesDone = useCallback(() => goToScene('gift'), [goToScene]);
@@ -55,6 +57,8 @@ export default function App() {
           transitioning ? 'opacity-0' : 'opacity-100'
         }`}
       >
+        {scene === 'lock' && <SceneLock onUnlock={handleUnlock} />}
+
         {scene === 'ice' && (
           <SceneIceBreak
             onShatterComplete={handleIceDone}

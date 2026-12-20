@@ -45,6 +45,21 @@ export interface TreePhotoItem {
 
 export const CHRISTMAS_CONFIG = {
   /**
+   * 0. LỚP BẢO MẬT MỞ ĐẦU
+   * - code: mật khẩu cần nhập để vào website (mặc định 313117)
+   */
+  passcode: {
+    code: '313117',
+    title: 'Món quà bí mật',
+    subtitle: 'Nhập mật khẩu để mở nhé',
+    wrongMessages: [
+      'Sai mật khẩu rồi, thử lại nhé!',
+      'Chưa đúng đâu, nhớ kỹ xem nào.',
+      'Vẫn chưa phải mật khẩu này đâu!',
+    ],
+  },
+
+  /**
    * 1. CẤU HÌNH PHÁ BĂNG MỞ ĐẦU
    * - hitsRequired: 5 lần nhấn (không hiện số lần ra màn hình)
    */
@@ -217,6 +232,6 @@ export const CHRISTMAS_CONFIG = {
     subtitle: 'Chúc cậu có một mùa Giáng Sinh thật tuyệt vời!',
     teaseLine: 'Quà thì mở xong trong tối nay, còn nụ cười của cậu thì nhớ để dành cho tớ cả năm sau nhé.',
     signature: 'From: Hữu Lợi ❤️',
-    dedication: 'Gửi người tớ yêu: Tô Nguyễn Thảo Anh',
+    dedication: 'Gửi cục dàng: Tô Nguyễn Thảo Anh',
   },
 };
